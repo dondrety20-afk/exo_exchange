@@ -19,7 +19,7 @@ BEGIN
     IF OLD.status IN ('posted', 'reversed') THEN
         RAISE EXCEPTION 'posted journal transactions are immutable; create a compensating transaction';
     END IF;
-    RETURN NEW;
+    RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
 END;
 $$;
 
